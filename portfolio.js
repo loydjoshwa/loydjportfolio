@@ -10,24 +10,24 @@ window.onscroll = () => {
   navbar.classList.remove("active");
 }
 
-// const form=document.getElementById("contactForm");
+const form=document.getElementById("contactForm");
 
-// form.addEventListener("submit",function(event){
-//     event.preventDefault();
+form.addEventListener("submit",function(event){
+    event.preventDefault();
 
-// const name = document.getElementById('name').value.trim();
-//     const email = document.getElementById('email').value.trim();
-//     const message = document.getElementById('message').value.trim();
+const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
 
-//     if (name === "" || email === "" || message === "") {
-//       alert(" Please fill all fields before sending.");
-//     } else {
-//       alert("✅ Message sent successfully!");
-//       form.reset();
-// }});
+    if (name === "" || email === "" || message === "") {
+      alert(" Please fill all fields before sending.");
+    } else {
+      alert("✅ Message sent successfully!");
+      form.reset();
+}});
 
 function sendMail() {
-  var parqms = {
+  var params = {
     name: document.getElementById("name").value,
     email: document.getElementById("email").value,
     message: document.getElementById("message").value
@@ -38,13 +38,12 @@ function sendMail() {
   const serviceID = "service_ptecmqa";
   const templateID = "template_oy00lwi";
 
-  emailjs.send(serviceID, templateID, parqms)
+  emailjs.send(serviceID, templateID, params)
     .then((res) => {
       document.getElementById("name").value = "";
       document.getElementById("email").value = "";
       document.getElementById("message").value = "";
       console.log(res);
-      alert("your message sent succesfully");
 
     })
     .catch((err) => console.log(err));
